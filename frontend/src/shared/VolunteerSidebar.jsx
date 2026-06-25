@@ -7,17 +7,18 @@ const menuItems = [
   { name: "Rewards", icon: "★" },
 ];
 
-const VolunteerSidebar = ({ active, setActive }) => {
+const VolunteerSidebar = ({ active, setActive, name }) => {
+  const displayName = name || "Volunteer";
   return (
     <aside className="fixed left-0 top-0 flex h-screen w-[250px] flex-col bg-gradient-to-b from-[#0a1f5c] via-[#1a3a8f] to-[#1e4db7] text-white shadow-[4px_0_24px_rgba(10,31,92,0.18)]">
       {/* Logo */}
       <div className="flex items-center gap-3 px-[22px] pb-5 pt-7">
-        <div className="flex h-[38px] w-[38px] items-center justify-center rounded-[10px] border-[1.5px] border-white/25 bg-white/15 text-lg font-extrabold">
-          V
+        <div className="flex h-[38px] w-[38px] flex-shrink-0 items-center justify-center rounded-[10px] border-[1.5px] border-white/25 bg-white/15 text-lg font-extrabold uppercase">
+          {displayName.charAt(0)}
         </div>
-        <div>
-          <div className="text-base font-bold tracking-wide">Volunteer</div>
-          <div className="mt-px text-[11px] text-white/50">Field Operations</div>
+        <div className="min-w-0">
+          <div className="truncate text-base font-bold tracking-wide" title={displayName}>{displayName}</div>
+          <div className="mt-px text-[11px] text-white/50">Volunteer</div>
         </div>
       </div>
 
